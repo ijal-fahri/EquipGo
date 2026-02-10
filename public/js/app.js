@@ -284,3 +284,5 @@ window.toggleModalEditUser = function(id = null, nama = null, username = null, r
         modal.classList.toggle('flex');
     }
 };
+
+// pimjamalat

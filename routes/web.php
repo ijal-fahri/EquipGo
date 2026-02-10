@@ -14,7 +14,8 @@ use App\http\Controllers\admin\DataPeminjamanController;
 use App\http\Controllers\admin\DataPengembalianController;
 use App\Http\Controllers\Petugas\PeminjamanController;
 use App\Http\Controllers\Petugas\PengembalianController;
-use Dflydev\DotAccessData\Data;
+use App\Http\Controllers\Peminjam\PinjamAlatController;
+use App\Http\Controllers\Peminjam\KeranjangController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -46,5 +47,10 @@ Route::middleware(['auth', 'role:2'])->group(function () {
 
 Route::middleware(['auth', 'role:3'])->group(function () {
     Route::get('/peminjam/dashboard', [PeminjamController::class, 'index'])->name('peminjam.dashboard');
+    Route::resource('pinjamalat', PinjamAlatController::class);
+    Route::get('/keranjang', [KeranjangController::class, 'index'])->name('keranjang.index');
+    Route::post('/keranjang/tambah', [KeranjangController::class, 'tambah'])->name('keranjang.tambah');
+    Route::post('/keranjang/hapus', [KeranjangController::class, 'hapus'])->name('keranjang.hapus');
+    Route::post('/keranjang/checkout', [KeranjangController::class, 'checkout'])->name('keranjang.checkout');
 });
 
